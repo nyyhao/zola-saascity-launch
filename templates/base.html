@@ -1,0 +1,44 @@
+{% set e = config.extra %}<!doctype html>
+<html lang="{{ lang | default(value='en') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{% block description %}{{ config.description | default(value='') }}{% endblock description %}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
+  <meta property="og:description" content="{% block og_description %}{{ config.description | default(value='') }}{% endblock og_description %}">
+  <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ get_url(path='/') }}">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>{{ e.brand | default(value=config.title) }}</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        {% for item in e.nav | default(value=[]) %}
+        <a href="{{ item.url }}">{{ item.name }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock content %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; {{ now() | date(format="%Y") }} {{ e.brand | default(value=config.title) }}. Built with <a href="https://www.getzola.org/">Zola</a> and the <a href="https://github.com/nyyhao/zola-saascity-launch">saascity-launch</a> theme.</p>
+      <p class="footer-links">
+        <a href="https://saascity.io">SaaSCity</a>
+        <a href="https://saascity.io/mcp">MCP API</a>
+        <a href="https://saascity.io/free-tools/robots-txt-generator">robots.txt Generator</a>
+        <a href="https://saascity.io/free-tools/domain-rating-checker">DR Checker</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

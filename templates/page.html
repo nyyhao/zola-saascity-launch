@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page.title }} — {{ config.extra.brand | default(value=config.title) }}{% endblock title %}
+{% block description %}{{ page.description | default(value=config.description) }}{% endblock description %}
+{% block og_title %}{{ page.title }} — {{ config.extra.brand | default(value=config.title) }}{% endblock og_title %}
+{% block og_description %}{{ page.description | default(value=config.description) }}{% endblock og_description %}
+
+{% block content %}
+<section class="section">
+  <div class="container prose">
+    <p class="back-link"><a href="{{ get_url(path='/') }}">&larr; Back to home</a></p>
+    <h1>{{ page.title }}</h1>
+    {% if page.date %}
+    <p class="meta"><time datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time></p>
+    {% endif %}
+    {{ page.content | safe }}
+  </div>
+</section>
+{% endblock content %}

@@ -1,0 +1,33 @@
+base_url = "https://example.com"
+title = "LaunchKit — SaaS Launch Theme for Zola"
+description = "Minimal, fast SaaS product launch landing page theme for Zola with feature grid, pricing tiers, launch checklist, and zero external JS dependencies."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+
+[extra]
+brand = "LaunchKit"
+eyebrow = "Zola SaaS Launch Theme"
+headline = "Ship your SaaS landing page in minutes."
+subheadline = "A fast, static-first Zola theme engineered for product launches: crisp typography, feature bento cards, transparent pricing, and clean HTML for search and AI crawlers."
+cta_primary_label = "Launch Checklist"
+cta_primary_url = "/launch-checklist/"
+cta_secondary_label = "View Changelog"
+cta_secondary_url = "/changelog/"
+nav = [
+  { name = "Features", url = "/#features" },
+  { name = "Pricing", url = "/#pricing" },
+  { name = "Checklist", url = "/launch-checklist/" },
+  { name = "Changelog", url = "/changelog/" },
+]
+features = [
+  { badge = "01", title = "Static HTML First", text = "Zero JavaScript runtime required. Directory scrapers, link preview bots, and search crawlers see your full page immediately." },
+  { badge = "02", title = "Launch-Ready Metadata", text = "Semantic headings, canonical links, Open Graph tags, and clean descriptions built directly into the base layout." },
+  { badge = "03", title = "Automatic Dark Mode", text = "Honors prefers-color-scheme with balanced contrast tokens and crisp borders in both light and dark themes." },
+  { badge = "04", title = "TOML-Driven Sections", text = "Edit hero copy, navigation, feature cards, and pricing tiers directly in config.toml without touching HTML." },
+]
+plans = [
+  { name = "Starter", price = "$0", period = "/forever", description = "For weekend launches and open-source developer tools.", featured = false, cta_label = "Get Started", cta_url = "/launch-checklist/", items = ["Static HTML & CSS output", "Responsive landing layout", "Changelog & docs pages"] },
+  { name = "Pro Launch", price = "$29", period = "/month", description = "For SaaS teams shipping weekly releases and custom pages.", featured = true, cta_label = "Start Launching", cta_url = "/launch-checklist/", items = ["Everything in Starter", "Custom pricing & FAQ blocks", "Launch directory readiness checklist"] },
+  { name = "Scale", price = "$99", period = "/month", description = "For multi-product portfolios and engineering teams.", featured = false, cta_label = "Read Changelog", cta_url = "/changelog/", items = ["Unlimited product sites", "Zero build-chain lock-in", "MIT licensed source"] },
+]

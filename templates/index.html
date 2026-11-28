@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block content %}
+{% set e = config.extra %}
+<section class="hero">
+  <div class="container hero-inner">
+    {% if e.eyebrow is defined and e.eyebrow %}
+    <p class="eyebrow">{{ e.eyebrow }}</p>
+    {% endif %}
+    <h1>{{ e.headline | default(value=section.title) }}</h1>
+    {% if e.subheadline is defined and e.subheadline %}
+    <p class="lead">{{ e.subheadline }}</p>
+    {% endif %}
+    <div class="hero-actions">
+      {% if e.cta_primary_label is defined and e.cta_primary_label %}
+      <a class="btn btn-primary" href="{{ e.cta_primary_url | default(value='#pricing') }}">{{ e.cta_primary_label }}</a>
+      {% endif %}
+      {% if e.cta_secondary_label is defined and e.cta_secondary_label %}
+      <a class="btn btn-secondary" href="{{ e.cta_secondary_url | default(value='#features') }}">{{ e.cta_secondary_label }}</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% set features = e.features | default(value=[]) %}
+{% if features | length > 0 %}
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-kicker">Built for Launch Day</p>
+      <h2>Everything you need, nothing you do not.</h2>
+    </div>
+    <div class="grid-2">
+      {% for item in features %}
+      <article class="card">
+        {% if item.badge is defined %}<span class="card-badge">{{ item.badge }}</span>{% endif %}
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% set plans = e.plans | default(value=[]) %}
+{% if plans | length > 0 %}
+<section id="pricing" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-kicker">Pricing</p>
+      <h2>Simple, predictable tiers.</h2>
+    </div>
+    <div class="grid-3">
+      {% for plan in plans %}
+      <article class="card pricing-card{% if plan.featured %} pricing-featured{% endif %}">
+        <h3>{{ plan.name }}</h3>
+        <p class="price"><span class="price-amount">{{ plan.price }}</span><span class="price-period">{{ plan.period }}</span></p>
+        <p class="price-desc">{{ plan.description }}</p>
+        <ul class="plan-list">
+          {% for feat in plan.items %}
+          <li>{{ feat }}</li>
+          {% endfor %}
+        </ul>
+        <a class="btn {% if plan.featured %}btn-primary{% else %}btn-secondary{% endif %} btn-full" href="{{ plan.cta_url }}">{{ plan.cta_label }}</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if section.content %}
+<section class="section">
+  <div class="container prose">
+    {{ section.content | safe }}
+  </div>
+</section>
+{% endif %}
+{% endblock content %}
